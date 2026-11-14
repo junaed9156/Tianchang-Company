@@ -77,15 +77,15 @@ window.WORDS = {en:['Toys','Sweaters','Costumes','Beds','Apparel','Outerwear','S
 window.ZH = {
   'tagline':'为宠物，为一生',
   'nav.products':'产品','nav.process':'合作流程','nav.factories':'工厂','nav.cambodia':'柬埔寨优势','nav.trust':'认证',
-  'cta.quote':'获取报价','cta.start':'开始合作','cta.catalog':'2025产品目录',
+  'cta.quote':'获取报价','cta.start':'开始合作','cta.catalog':'产品目录',
   'hero.tag':'中国和柬埔寨宠物用品 OEM / ODM 制造商',
   'hero.l1':'为宠物而生。','hero.l2':'为零售而造。',
   'hero.lead':'宠物服装、玩具和宠物床，出自我们自己的三家工厂，已进入 Target、Walmart、PetSmart 等零售商的货架。',
   'hero.sold':'产品销往',
   'story':'自2008年起，PAWSIGN 从桐庐的一家针织工坊，发展为在中国和柬埔寨拥有三家工厂的集团。我们为欧美多家大型零售商设计、打样并生产宠物用品。',
-  'n.1':'每月产量（件）','n.2':'名员工，分布于三家工厂','n.3':'平方米厂房面积','n.4':'款产品，收录于2025年目录',
+  'n.1':'每月产量（件）','n.2':'名员工，分布于三家工厂','n.3':'平方米厂房面积','n.4':'款产品，收录于产品目录',
   'coll.h2':'八大产品系列，一站式供应。','coll.p':'向下滚动浏览我们的产品系列。所有产品均在自有工厂生产，可按您的面料、颜色、标签和包装定制。',
-  'ex.h2':'浏览完整产品目录','ex.p':'2025年目录中的全部269款产品。选择产品线，点击任意图片放大查看，并向我们询价。',
+  'ex.h2':'浏览完整产品目录','ex.p':'产品目录中的全部269款产品。选择产品线，点击任意图片放大查看，并向我们询价。',
   'madeat':'生产工厂','capacity':'产能','line.quote':'获取该产品线报价',
   'pr.h2':'从草图到货架','pr.p':'五个步骤，一个团队，三家工厂。从第一张草图到装箱出货，全程由一位专人对接。',
   's1.h':'需求沟通','s1.p':'发来草图、照片或样品，我们确认材料、尺码、包装和目标价格。',
@@ -116,7 +116,8 @@ window.ZH = {
   'contact.p':'请告诉我们产品、数量和目标市场，我们的团队会回复报价和打样时间。',
   'f.name':'姓名','f.company':'公司','f.email':'邮箱','f.phone':'电话 / WhatsApp','f.country':'国家/地区','f.product':'产品线','f.qty':'订单数量（例如：每款5,000件）',
   'f.msg':'款式、尺码、材料、包装、目标价格、交货日期','f.send':'发送询价','f.note':'您的询价将直接发送给我们的销售负责人 Ryan Lu。',
-  'person.role':'PAWSIGN 集团销售负责人','cat.title':'下载2025年产品目录','cat.sub':'共58页，PDF，15 MB',
+  'person.role':'PAWSIGN 集团销售负责人','cat.title':'下载产品目录','cat.sub':'共58页，PDF，15 MB',
+  'celia.role':'销售经理','celia.email':'邮箱','celia.mobile':'手机','celia.open':'打开二维码','celia.scan':'扫码添加 Celia Chen 为好友',
   'group':'PAWSIGN 集团','top':'返回顶部','close':'关闭'
 };
 
