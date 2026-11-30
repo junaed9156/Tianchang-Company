@@ -178,6 +178,28 @@
   $$('#duty article').forEach((row, i) => row.style.setProperty('--c', MARKETS[i].color));
 
   /* ======================= Factories ======================= */
+  // Tabs, counts and "three factories" wording all follow the FACTORIES list, so a factory removed in the admin disappears everywhere.
+  const facN = FACTORIES.length;
+  $('.fac-tabs').style.setProperty('--fac-n', facN);
+  $('.fac-tabs').innerHTML = FACTORIES.map((f, i) => {
+    const c = f[lang] || f.en || {};
+    return `<button class="fac-tab" role="tab" type="button" aria-selected="${i === 0}" data-f="${i}"><b></b><span></span></button>`;
+  }).join('');
+  $$('.fac-tab').forEach((b, i) => { const c = FACTORIES[i][lang] || FACTORIES[i].en || {}; b.querySelector('b').textContent = c.town || FACTORIES[i].name; b.querySelector('span').textContent = c.loc || ''; });
+  const numEn = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][facN] || String(facN);
+  const numZh = ['零', '一', '两', '三', '四', '五', '六', '七', '八', '九', '十'][facN] || String(facN);
+  $$('[data-i18n]').forEach(el => {
+    if (!/three factories|三家工厂/i.test(el.innerHTML)) return;
+    el.innerHTML = el.innerHTML
+      .replace(/(T|t)hree factories/g, (m, T) => (T === 'T' ? numEn[0].toUpperCase() + numEn.slice(1) : numEn) + (facN === 1 ? ' factory' : ' factories'))
+      .replace(/三家工厂/g, numZh + '家工厂');
+  });
+  const sum = k => FACTORIES.reduce((a, f) => a + (+f[k] || 0), 0);
+  $$('.numbers .count').forEach(el => {
+    const key = el.nextElementSibling && el.nextElementSibling.dataset.i18n;
+    const v = key === 'n.2' ? Math.floor(sum('team') / 100) * 100 || sum('team') : key === 'n.3' ? Math.floor(sum('area') / 100) * 100 || sum('area') : null;
+    if (v !== null) { el.dataset.to = v; el.textContent = fmt(v, el.dataset.fmt); }
+  });
   let fac = 0, factoryTransition = null;
   function fillFactory(i, instant) {
     const f = FACTORIES[i], c = f[lang];
@@ -346,7 +368,7 @@
       taps++; clearTimeout(tapTimer); tapTimer = setTimeout(() => { taps = 0; }, 700);
       if (taps < 3) return;
       taps = 0; window.getSelection && window.getSelection().removeAllRanges();
-      import(new URL('assets/js/admin.js?v=1', document.baseURI).href).then(m => m.openAdmin()).catch(() => {});
+      import(new URL('assets/js/admin.js?v=2', document.baseURI).href).then(m => m.openAdmin()).catch(() => {});
     });
   }
 

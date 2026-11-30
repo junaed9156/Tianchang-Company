@@ -121,7 +121,7 @@ function writeRegion(text, d) {
 /* ---------- UI shell ---------- */
 function shell() {
   if (!document.querySelector('link[data-admin-css]')) {
-    document.head.append(h('link', { rel: 'stylesheet', href: new URL('assets/css/admin.css?v=1', document.baseURI).href, 'data-admin-css': true }));
+    document.head.append(h('link', { rel: 'stylesheet', href: new URL('assets/css/admin.css?v=2', document.baseURI).href, 'data-admin-css': true }));
   }
   root?.remove();
   root = h('div', { class: 'adm', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Admin' });
@@ -275,11 +275,46 @@ async function editorView(note) {
     h('summary', {}, dot(line.color), h('b', { text: line.en.tab }), h('span', { text: line.en.t })),
     langs(line, [['tab', 'Tab name'], ['t', 'Title'], ['d', 'Description', true], ['made', 'Made at'], ['cap', 'Capacity']]))));
 
-  const factories = h('div', { class: 'adm-list' }, data.FACTORIES.map(f => h('details', { class: 'adm-item' },
-    h('summary', {}, h('b', { text: f.name })),
-    h('div', { class: 'adm-3' }, text_(f, 'name', 'Company name'), num(f, 'area', 'Floor area (m²)'), num(f, 'team', 'Employees')),
-    text_(f, 'addr', 'Address', true),
-    langs(f, [['desc', 'Description', true], ['products', 'Products'], ['work', 'Workshops', true]]))));
+  // Factories: edit, reorder, add or remove. The website's tabs, honeycomb cards, counts and "three factories" wording follow this list.
+  const factories = h('div', { class: 'adm-list' });
+  const sel = (obj, key, label, options) => {
+    const inp = h('select', {}, options.map(([v, t]) => h('option', { value: v, text: t })));
+    inp.value = obj[key] ?? options[0][0];
+    inp.addEventListener('change', () => { obj[key] = inp.value; mark(); });
+    return field(label, inp);
+  };
+  const blankFactory = () => ({ name: 'New factory Co., Ltd.', img: 'assets/factory/tianchang-1.jpg', honey: '', badge: 'assets/brand/sign.png',
+    area: 0, team: 0, since: new Date().getFullYear(), country: 'china', addr: '',
+    en: { town: 'New town', loc: '', desc: '', products: '', work: '' }, zh: { town: '新工厂', loc: '', desc: '', products: '', work: '' } });
+  const renderFactories = openIndex => {
+    const list = data.FACTORIES;
+    const items = list.map((f, i) => {
+      f.en = f.en || {}; f.zh = f.zh || {};
+      const up = h('button', { type: 'button', class: 'adm-btn adm-ghost', text: '↑ Move up', disabled: i === 0,
+        onclick: () => { [list[i - 1], list[i]] = [list[i], list[i - 1]]; mark(); renderFactories(i - 1); } });
+      const down = h('button', { type: 'button', class: 'adm-btn adm-ghost', text: '↓ Move down', disabled: i === list.length - 1,
+        onclick: () => { [list[i + 1], list[i]] = [list[i], list[i + 1]]; mark(); renderFactories(i + 1); } });
+      const del = h('button', { type: 'button', class: 'adm-btn adm-danger', text: 'Remove factory', disabled: list.length < 2 });
+      del.addEventListener('click', () => {
+        if (!del.dataset.armed) { del.dataset.armed = '1'; del.textContent = 'Click again to remove'; setTimeout(() => { delete del.dataset.armed; del.textContent = 'Remove factory'; }, 4000); return; }
+        list.splice(i, 1); mark(); renderFactories(-1);
+      });
+      return h('details', { class: 'adm-item', open: i === openIndex },
+        h('summary', {}, h('b', { text: (i + 1) + '. ' + (f.en.town || f.name) }), h('span', { text: f.name })),
+        h('div', { class: 'adm-3' }, text_(f, 'name', 'Company name'), num(f, 'area', 'Floor area (m²)'), num(f, 'team', 'Employees')),
+        h('div', { class: 'adm-3' }, num(f, 'since', 'Since (year)'), sel(f, 'country', 'Country', [['china', 'China'], ['cambodia', 'Cambodia']]), text_(f, 'img', 'Main photo (file path)')),
+        h('div', { class: 'adm-2' }, text_(f, 'honey', 'Honeycomb photo (file path)'), text_(f, 'badge', 'Badge logo (file path)')),
+        text_(f, 'addr', 'Address', true),
+        langs(f, [['town', 'Tab name (town)'], ['loc', 'Tab subtitle, e.g. Anhui, China · since 2014'], ['desc', 'Description', true], ['products', 'Products'], ['work', 'Workshops', true]]),
+        h('div', { class: 'adm-row' }, up, down, del));
+    });
+    const add = h('button', { type: 'button', class: 'adm-btn adm-ghost', text: '+ Add factory',
+      onclick: () => { list.push(blankFactory()); mark(); renderFactories(list.length - 1); } });
+    factories.replaceChildren(
+      h('p', { class: 'adm-note', text: 'Removing a factory hides it everywhere on the website (tabs, factory cards, totals and the "three factories" wording) after you publish. At least one factory must stay.' }),
+      ...items, add);
+  };
+  renderFactories(-1);
 
   const newPw = h('input', { type: 'password', autocomplete: 'new-password', minlength: MIN_PW });
   const newPw2 = h('input', { type: 'password', autocomplete: 'new-password', minlength: MIN_PW });

@@ -321,3 +321,9 @@ html.page-hidden *,html.page-hidden *::before,html.page-hidden *::after{animatio
 
 /* Footer line that opens the admin login on a triple click */
 #admin-trigger{-webkit-user-select:none;user-select:none}
+
+/* factory tabs follow the number of factories */
+.fac-tabs{grid-template-columns:repeat(var(--fac-n,3),minmax(0,1fr))}
+@media (max-width:980px){.fac-tabs{grid-template-columns:1fr}}
+@media (max-width:800px){.fac-tabs{grid-template-columns:repeat(var(--fac-n,3),minmax(0,1fr))}}
+@media (max-width:640px){.fac-tabs{grid-template-columns:1fr}}

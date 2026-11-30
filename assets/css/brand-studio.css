@@ -76,3 +76,6 @@ html[lang|="zh"] .brandkh .bk-title{max-width:7em}
   .studio-stage{grid-row:1/3;aspect-ratio:1.15;padding:8px}.studio-card-caption{padding:12px 12px 0 4px}.studio-stats{padding:8px 12px 12px 4px}
 }
 @media(prefers-reduced-motion:reduce){.studio-photo{transition:none}.studio-card:hover .studio-photo,.studio-card:focus-visible .studio-photo{transform:none}}
+
+.studio-cards{grid-template-columns:repeat(var(--studio-n,3),minmax(0,1fr))}
+@media(max-width:640px){.studio-cards{grid-template-columns:1fr}}

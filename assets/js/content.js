@@ -3,7 +3,8 @@
 // Product lines. img = first 8 photos (assets/products), more = extra photos in assets/gallery/<id>-NN.jpg,
 // cut = number of cut-out photos in assets/cutouts/<id>-N.webp, color = the line's colour.
 // SHOPS = retailer logos (files in assets/logos).
-// FACTORIES: audits = certificates the factory holds; clients = retailers whose own factory audits it has passed.
+// FACTORIES: town/loc = tab label, since = start year, country = 'china' or 'cambodia', honey = honeycomb photo.
+// audits = certificates the factory holds; clients = retailers whose own factory audits it has passed.
 // The admin panel rewrites everything between the two @admin-data markers when you publish.
 // @admin-data-start
 window.LINES = [
@@ -38,27 +39,27 @@ window.SHOPS = [['target','Target'],['walmart','Walmart'],['petsmart','PetSmart'
   ['costco','Costco'],['dollartree','Dollar Tree'],['zara','ZARA']];
 
 window.FACTORIES = [
-  {name:'Tianchang Sign Crafts Co., Ltd.', img:'assets/factory/tianchang-1.jpg', badge:'assets/brand/sign.png', area:16500, team:151,
+  {name:'Tianchang Sign Crafts Co., Ltd.', img:'assets/factory/tianchang-1.jpg', honey:'assets/factory/tianchang-honeycomb.webp', since:2014, country:'china', badge:'assets/brand/sign.png', area:16500, team:151,
    audits:[['bsci','amfori BSCI'],['sedex','Sedex'],['grs','Global Recycled Standard'],['scan','SCAN']],
    clients:[['walmart','Walmart'],['costco','Costco'],['lowes',"Lowe's"],['action','Action'],['cvs','CVS'],['dollartree','Dollar Tree']],
    addr:'Area B, Industrial Park, Chajian Town, Tianchang, Anhui, China',
-   en:{desc:'Our main China factory for pet apparel, plush toys and beds, with its own cutting, sewing, filling and sampling workshops.',
+   en:{town:'Tianchang', loc:'Anhui, China · since 2014', desc:'Our main China factory for pet apparel, plush toys and beds, with its own cutting, sewing, filling and sampling workshops.',
        products:'Pet apparel, pet toys, pet beds', work:'Cutting, sewing, filling and carding, finishing, QC, sampling, warehouse'},
-   zh:{desc:'集团在中国的主力工厂，生产宠物服装、毛绒玩具和宠物床，拥有独立的裁剪、缝制、充棉和打样车间。',
+   zh:{town:'天长', loc:'中国安徽 · 2014年起', desc:'集团在中国的主力工厂，生产宠物服装、毛绒玩具和宠物床，拥有独立的裁剪、缝制、充棉和打样车间。',
        products:'宠物服装、宠物玩具、宠物床', work:'裁剪、缝制、充棉梳棉、后整、质检、打样、仓库'}},
-  {name:'Tonglu Hongyou Knitting Co., Ltd.', img:'assets/factory/tonglu-2.jpg', badge:'assets/brand/hy.png', area:3335, team:146,
+  {name:'Tonglu Hongyou Knitting Co., Ltd.', img:'assets/factory/tonglu-2.jpg', honey:'assets/factory/tonglu-honeycomb.webp', since:2008, country:'china', badge:'assets/brand/hy.png', area:3335, team:146,
    addr:'Building 2, No. 1028 Tongqian Road, Hengcun Town, Tonglu, Hangzhou, China',
-   en:{desc:'Our knitting specialist, where the group started. Pet sweaters, knitted garments, scarves and hats.',
+   en:{town:'Tonglu', loc:'Hangzhou, China · since 2008', desc:'Our knitting specialist, where the group started. Pet sweaters, knitted garments, scarves and hats.',
        products:'Pet sweaters, knitted garments, scarves and hats', work:'Cutting, sewing, filling and carding, finishing, QC, sampling, warehouse'},
-   zh:{desc:'集团的起点，专注针织生产：宠物毛衣、针织服装、围巾和帽子。',
+   zh:{town:'桐庐', loc:'中国杭州 · 2008年起', desc:'集团的起点，专注针织生产：宠物毛衣、针织服装、围巾和帽子。',
        products:'宠物毛衣、针织服装、围巾和帽子', work:'裁剪、缝制、充棉梳棉、后整、质检、打样、仓库'}},
-  {name:'High Sense (Cambodia) Co., Ltd.', img:'assets/factory/cambodia-1.jpg', badge:'assets/brand/hs.png', area:10000, team:610,
+  {name:'High Sense (Cambodia) Co., Ltd.', img:'assets/factory/cambodia-1.jpg', honey:'assets/factory/cambodia-honeycomb.webp', since:2023, country:'cambodia', badge:'assets/brand/hs.png', area:10000, team:610,
    audits:[['bsci','amfori BSCI'],['grs','Global Recycled Standard'],['ocs','Organic Content Standard 100'],['scan','SCAN']],
    clients:[['target','Target'],['petsmart','PetSmart'],['petco','Petco'],['lowes',"Lowe's"],['walgreens','Walgreens'],['aldi','ALDI'],['zara','ZARA']],
    addr:'Land Title No. 46, Phum Bos Ta Ney, Khum Kahaeng, Samraong Tong District, Kampong Speu Province, Cambodia (53 km from Phnom Penh)',
-   en:{desc:'Our largest factory, 53 km from Phnom Penh, with duty advantages into the EU, US, Japan, Canada, Korea and Australia.',
+   en:{town:'Kampong Speu', loc:'Cambodia · since 2023', desc:'Our largest factory, 53 km from Phnom Penh, with duty advantages into the EU, US, Japan, Canada, Korea and Australia.',
        products:'Apparel, pet apparel, knitted garments, scarves and hats', work:'Cutting, sewing, knitting, printing and embroidery, finishing, QC, warehouse'},
-   zh:{desc:'集团规模最大的工厂，距金边53公里，出口欧盟、美国、日本、加拿大、韩国和澳大利亚享有关税优势。',
+   zh:{town:'磅士卑', loc:'柬埔寨 · 2023年起', desc:'集团规模最大的工厂，距金边53公里，出口欧盟、美国、日本、加拿大、韩国和澳大利亚享有关税优势。',
        products:'服装、宠物服装、针织服装、围巾和帽子', work:'裁剪、缝制、针织、印花和刺绣、后整、质检、仓库'}},
 ];
 // @admin-data-end
