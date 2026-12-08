@@ -206,7 +206,7 @@
     $('#fac-name').textContent = f.name; $('#fac-desc').textContent = c.desc; $('#fac-products').textContent = c.products;
     $('#fac-work').textContent = c.work; $('#fac-addr').textContent = f.addr;
     $('#fac-img').src = f.img; $('#fac-img').alt = f.name; $('#fac-badge').src = f.badge;
-    // Audit certificates and the retailers whose audits this factory passed (Tonglu has none listed yet).
+    // Audit certificates and the retailers whose audits this factory passed.
     const logos = list => (list || []).map(([file, label]) => `<img src="assets/logos/${file}.png" alt="${label}" title="${label}" loading="lazy">`).join('');
     $('#fac-audits').innerHTML = logos(f.audits); $('#fac-clients').innerHTML = logos(f.clients);
     $('#fac-proof').hidden = !(f.audits || f.clients);
